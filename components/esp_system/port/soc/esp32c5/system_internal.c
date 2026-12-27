@@ -114,6 +114,7 @@ void esp_system_reset_modules_on_exit(void)
 
     // UART's sclk is controlled in the PCR register and does not reset with the UART module. The ROM missed enabling
     // it when initializing the ROM UART. If it is not turned on, it will trigger LP_WDT in the ROM.
+    uart_ll_set_sclk(&UART0, UART_SCLK_XTAL);
     uart_ll_sclk_enable(&UART0);
 }
 
